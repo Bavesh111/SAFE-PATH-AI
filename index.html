@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafePath AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🛡️</span>
+      <span class="nav-title">SafePath AI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">Home</a>
+      <a href="#" class="nav-link" data-page="fakecall">Fake Call</a>
+      <a href="#" class="nav-link" data-page="safemap">Safe Map</a>
+      <a href="#" class="nav-link" data-page="voiceguard">Voice Guard</a>
+      <a href="#" class="nav-link" data-page="livetrack">Live Track</a>
+    </div>
+    <button class="nav-sos" id="sosBtn">SOS</button>
+  </nav>
+
+  <!-- Pages -->
+  <main class="main-content">
+
+    <!-- Home Page -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-badge">AI-Powered Safety</div>
+        <h1 class="hero-title">Stay Safe,<br/><span class="gradient-text">Anywhere.</span></h1>
+        <p class="hero-desc">
+          SafePath AI helps users stay safe using AI-based location awareness and emergency tools.
+          Know your surroundings, simulate emergency calls, and navigate with confidence.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-page="fakecall">📞 Fake Call</button>
+          <button class="btn btn-secondary" data-page="safemap">🗺️ Safe Map</button>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" data-page="fakecall">
+          <div class="feature-icon">📞</div>
+          <h3>Fake Call</h3>
+          <p>Simulate an incoming call to escape uncomfortable situations discreetly.</p>
+          <span class="feature-link">Try it →</span>
+        </div>
+        <div class="feature-card" data-page="safemap">
+          <div class="feature-icon">🗺️</div>
+          <h3>Safe Map</h3>
+          <p>View AI-scored safety zones around you and report unsafe areas in real time.</p>
+          <span class="feature-link">Explore →</span>
+        </div>
+        <div class="feature-card" data-page="voiceguard">
+          <div class="feature-icon">🎙️</div>
+          <h3>Voice Guard</h3>
+          <p>Say "help me" or "danger" — AI listens and triggers emergency actions automatically.</p>
+          <span class="feature-link">Activate →</span>
+        </div>
+        <div class="feature-card" data-page="livetrack">
+          <div class="feature-icon">📡</div>
+          <h3>Live Tracking</h3>
+          <p>Real-time GPS tracking with path trail, zone alerts and emergency location sharing.</p>
+          <span class="feature-link">Track →</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Scoring</h3>
+          <p>Safety scores calculated from lighting, crowd density, and time of day factors.</p>
+          <span class="feature-link">Learn more →</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Powered Scoring</span></div>
+        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Always Available</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Private & Secure</span></div>
+      </div>
+    </section>
+
+    <!-- Fake Call Page -->
+    <section id="page-fakecall" class="page">
+      <div class="fakecall-container">
+        <h2 class="page-title">Fake Call</h2>
+        <p class="page-subtitle">Simulate an incoming call to exit any uncomfortable situation.</p>
+
+        <div class="caller-setup">
+          <label class="input-label">Caller Name</label>
+          <input type="text" id="callerNameInput" class="text-input" placeholder="e.g. Mom, Friend, Doctor" value="Mom" />
+
+          <label class="input-label">Delay (seconds)</label>
+          <div class="delay-options">
+            <button class="delay-btn active" data-delay="0">Now</button>
+            <button class="delay-btn" data-delay="5">5s</button>
+            <button class="delay-btn" data-delay="10">10s</button>
+            <button class="delay-btn" data-delay="30">30s</button>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="triggerCallBtn">📞 Trigger Fake Call</button>
+        </div>
+
+        <div class="quick-callers">
+          <p class="input-label">Quick Select</p>
+          <div class="quick-btns">
+            <button class="quick-btn" data-name="Mom">👩 Mom</button>
+            <button class="quick-btn" data-name="Dad">👨 Dad</button>
+            <button class="quick-btn" data-name="Best Friend">👯 Best Friend</button>
+            <button class="quick-btn" data-name="Doctor">👨‍⚕️ Doctor</button>
+            <button class="quick-btn" data-name="Boss">💼 Boss</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe Map Page -->
+    <section id="page-safemap" class="page">
+      <div class="map-header">
+        <h2 class="page-title">Safe Map — Coimbatore</h2>
+        <div class="map-controls">
+          <select id="areaSelect" class="text-input city-select">
+            <option value="">📍 Jump to Area</option>
+            <option>Gandhipuram Bus Stand</option>
+            <option>RS Puram DB Road</option>
+            <option>Peelamedu Main Road</option>
+            <option>Singanallur Bus Stand</option>
+            <option>Ukkadam Area</option>
+            <option>Saibaba Colony</option>
+            <option>Race Course Road</option>
+            <option>Town Hall Area</option>
+            <option>Kovaipudur Hills</option>
+            <option>Perur Temple Road</option>
+            <option>Hopes College Junction</option>
+            <option>Tidel Park IT Zone</option>
+            <option>Kavundampalayam Road</option>
+            <option>Podanur Junction</option>
+            <option>Vadavalli Isolated Lane</option>
+          </select>
+          <button class="btn btn-night" id="nightModeBtn">🌙 Night Mode</button>
+          <button class="btn btn-danger" id="reportUnsafeBtn">⚠️ Report Unsafe</button>
+        </div>
+      </div>
+      <div class="map-legend">
+        <span class="legend-item"><span class="dot green"></span> Safe (≥7)</span>
+        <span class="legend-item"><span class="dot yellow"></span> Medium (4–6)</span>
+        <span class="legend-item"><span class="dot red"></span> Risky (&lt;4)</span>
+        <span class="legend-item legend-sep">|</span>
+        <span class="legend-item"><span class="dot purple"></span> Sub-street markers</span>
+        <span id="nightBadge" class="night-badge hidden">🌙 Night Mode Active</span>
+      </div>
+      <div id="map"></div>
+
+      <!-- Route Finder floating card -->
+      <div class="route-card" id="routeCard">
+        <div class="route-card-header">
+          <span class="route-card-title">🗺️ Safest Route Finder</span>
+          <button class="route-toggle-btn" id="routeToggleBtn" title="Collapse">▲</button>
+        </div>
+        <div class="route-card-body" id="routeCardBody">
+          <div class="route-inputs">
+            <div class="route-input-wrap">
+              <span class="route-input-icon">🟢</span>
+              <input type="text" id="routeFrom" class="route-input" placeholder="From — area name or address" list="areaList" />
+              <button class="use-location-btn" id="useMyLocationBtn" title="Use my location">📍</button>
+            </div>
+            <div class="route-input-wrap">
+              <span class="route-input-icon">🔴</span>
+              <input type="text" id="routeTo" class="route-input" placeholder="To — area name or destination" list="areaList" />
+            </div>
+          </div>
+          <datalist id="areaList">
+            <option value="Gandhipuram Bus Stand">
+            <option value="RS Puram DB Road">
+            <option value="Peelamedu Main Road">
+            <option value="Singanallur Bus Stand">
+            <option value="Ukkadam Area">
+            <option value="Saibaba Colony">
+            <option value="Race Course Road">
+            <option value="Town Hall Area">
+            <option value="Kovaipudur Hills">
+            <option value="Perur Temple Road">
+            <option value="Hopes College Junction">
+            <option value="Tidel Park IT Zone">
+            <option value="Kavundampalayam Road">
+            <option value="Podanur Junction">
+            <option value="Vadavalli Isolated Lane">
+          </datalist>
+          <div class="route-prefs">
+            <label class="pref-toggle">
+              <input type="checkbox" id="preferSafety" checked />
+              <span class="pref-slider"></span>
+              <span class="pref-label">Prefer Safety over Speed</span>
+            </label>
+          </div>
+          <div class="route-actions">
+            <button class="btn btn-primary btn-route" id="findRouteBtn">🔍 Find Safest Route</button>
+            <button class="btn btn-secondary btn-route" id="clearRouteBtn">✕ Clear</button>
+          </div>
+          <div id="routeResult" class="route-result hidden"></div>
+        </div>
+      </div>
+      <div id="areaInfoPanel" class="area-info-panel hidden">
+        <button class="close-panel" id="closePanelBtn">✕</button>
+        <div id="areaInfoContent"></div>
+      </div>
+    </section>
+
+    <!-- Voice Guard Page -->
+    <section id="page-voiceguard" class="page">
+      <div class="vg-container">
+        <h2 class="page-title">Voice Guard</h2>
+        <p class="page-subtitle">Speak a trigger word and SafePath AI responds instantly.</p>
+
+        <div class="vg-mic-card">
+          <button id="micBtn" class="mic-btn" aria-label="Start listening">
+            <span class="mic-icon">🎙️</span>
+            <div class="mic-rings">
+              <span></span><span></span><span></span>
+            </div>
+          </button>
+          <p id="micStatus" class="mic-status idle">Tap to start listening</p>
+          <p id="micTranscript" class="mic-transcript"></p>
+        </div>
+
+        <div class="vg-triggers">
+          <p class="input-label">Trigger Words</p>
+          <div class="trigger-chips">
+            <span class="trigger-chip">"help"</span>
+            <span class="trigger-chip">"help me"</span>
+            <span class="trigger-chip">"danger"</span>
+            <span class="trigger-chip">"i am in danger"</span>
+            <span class="trigger-chip">"save me"</span>
+          </div>
+        </div>
+
+        <div class="vg-tracking-card hidden" id="trackingCard">
+          <div class="tracking-header">
+            <span class="tracking-dot"></span>
+            <span>Live Tracking Enabled for Safety</span>
+          </div>
+          <div id="trackingCoords" class="tracking-coords">Acquiring location...</div>
+          <div id="locationHistory" class="location-history"></div>
+          <button class="btn btn-secondary btn-sm" id="stopTrackingBtn">Stop Tracking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Tracking Page -->
+    <section id="page-livetrack" class="page">
+      <div class="lt-container">
+        <div class="lt-header">
+          <div>
+            <h2 class="page-title">📡 Live GPS Tracking</h2>
+            <p class="page-subtitle">Real-time location monitoring with safety zone alerts.</p>
+          </div>
+          <div class="lt-status-pill" id="ltStatusPill">
+            <span class="lt-status-dot off"></span>
+            <span id="ltStatusText">Tracking OFF</span>
+          </div>
+        </div>
+
+        <!-- Control card -->
+        <div class="lt-card">
+          <div class="lt-controls">
+            <button class="btn btn-primary" id="startTrackBtn">🟢 Start Live Tracking</button>
+            <button class="btn btn-secondary" id="stopTrackBtn" disabled>🔴 Stop Tracking</button>
+            <button class="btn btn-secondary" id="shareLocationBtn" disabled>📤 Share Location</button>
+          </div>
+          <div class="lt-coords-row" id="ltCoordsRow">
+            <div class="lt-coord-box">
+              <span class="lt-coord-label">Latitude</span>
+              <span class="lt-coord-val" id="ltLat">—</span>
+            </div>
+            <div class="lt-coord-box">
+              <span class="lt-coord-label">Longitude</span>
+              <span class="lt-coord-val" id="ltLng">—</span>
+            </div>
+            <div class="lt-coord-box">
+              <span class="lt-coord-label">Accuracy</span>
+              <span class="lt-coord-val" id="ltAccuracy">—</span>
+            </div>
+            <div class="lt-coord-box">
+              <span class="lt-coord-label">Points</span>
+              <span class="lt-coord-val" id="ltPoints">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone alert banner -->
+        <div class="lt-zone-alert hidden" id="ltZoneAlert">
+          <span class="lt-zone-icon">⚠️</span>
+          <div>
+            <strong>Warning: Low Safety Zone Detected</strong>
+            <p id="ltZoneMsg">You are entering an area with low safety score.</p>
+          </div>
+          <button class="lt-zone-close" id="ltZoneClose">✕</button>
+        </div>
+
+        <!-- Mini map -->
+        <div id="ltMap" class="lt-map"></div>
+
+        <!-- Path history -->
+        <div class="lt-card lt-history-card">
+          <div class="lt-history-header">
+            <span class="lt-history-title">📍 Location History</span>
+            <button class="btn btn-secondary btn-sm" id="clearTrailBtn">Clear Trail</button>
+          </div>
+          <div id="ltHistory" class="lt-history-list">
+            <p class="lt-history-empty">No locations recorded yet. Start tracking to begin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Emergency Alert Overlay -->
+  <div id="emergencyOverlay" class="emergency-overlay hidden">
+    <div class="emergency-content">
+      <div class="emergency-icon">🚨</div>
+      <h2>Emergency Detected!</h2>
+      <p id="emergencyWord" class="emergency-word"></p>
+      <p class="emergency-sub">Activating fake call and live location tracking...</p>
+      <button class="btn btn-danger" id="dismissEmergencyBtn">I'm Safe Now</button>
+    </div>
+  </div>
+
+  <!-- Incoming Call Overlay -->
+  <div id="callOverlay" class="call-overlay hidden">
+    <div class="call-screen">
+      <div class="call-top">
+        <p class="call-status" id="callStatus">Incoming Call...</p>
+        <div class="caller-avatar" id="callerAvatar">👩</div>
+        <h2 class="caller-name" id="callerNameDisplay">Mom</h2>
+        <p class="caller-sub">Mobile</p>
+      </div>
+      <div class="call-actions">
+        <div class="call-btn-wrap">
+          <button class="call-btn reject" id="rejectBtn">
+            <span>📵</span>
+          </button>
+          <p class="call-btn-label">Decline</p>
+        </div>
+        <div class="call-btn-wrap">
+          <button class="call-btn accept" id="acceptBtn">
+            <span>📞</span>
+          </button>
+          <p class="call-btn-label">Accept</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Call Overlay -->
+  <div id="activeCallOverlay" class="call-overlay hidden">
+    <div class="call-screen active-call">
+      <div class="call-top">
+        <p class="call-status">Connected</p>
+        <div class="caller-avatar" id="activeCallerAvatar">👩</div>
+        <h2 class="caller-name" id="activeCallerName">Mom</h2>
+        <p class="call-timer" id="callTimer">00:00</p>
+      </div>
+      <div class="active-call-actions">
+        <button class="active-btn mute" id="muteBtn">🔇<span>Mute</span></button>
+        <button class="active-btn speaker" id="speakerBtn">🔊<span>Speaker</span></button>
+        <button class="active-btn end-call" id="endCallBtn">📵<span>End</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Unsafe Modal -->
+  <div id="reportModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Report Unsafe Area</h3>
+      <p>Click on the map to mark an unsafe location, or describe it below.</p>
+      <input type="text" id="reportAreaName" class="text-input" placeholder="Area name (e.g. Park Street)" />
+      <select id="reportReason" class="text-input">
+        <option value="Poor lighting">Poor lighting</option>
+        <option value="Less crowd">Less crowd</option>
+        <option value="Suspicious activity">Suspicious activity</option>
+        <option value="No CCTV coverage">No CCTV coverage</option>
+        <option value="Isolated location">Isolated location</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelReportBtn">Cancel</button>
+        <button class="btn btn-danger" id="submitReportBtn">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS Modal -->
+  <div id="sosModal" class="modal-overlay hidden">
+    <div class="modal sos-modal">
+      <div class="sos-icon">🆘</div>
+      <h3>SOS Alert</h3>
+      <p>In a real app, this would send your location to emergency contacts and call 911.</p>
+      <p class="sos-demo-note">This is a demo — no real alert is sent.</p>
+      <button class="btn btn-primary" id="closeSosBtn">I'm Safe Now</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
